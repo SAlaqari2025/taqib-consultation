@@ -1,15 +1,56 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <title>المعقب الذكي - استشارة فورية</title>
-</head>
-<body style="text-align: center; font-family: Arial; direction: rtl; padding: 50px;">
-  <h1>🎯 استشارة ذكية فورية</h1>
-  <p>تشمل متطلبات الخدمة والجهات المختصة</p>
-  <a href="https://payment.paylink.sa/pay/product/22388701000149807" 
-     style="display: inline-block; margin-top: 20px; padding: 15px 30px; background-color: #007bff; color: white; text-decoration: none; border-radius: 10px;">
-     اضغط هنا للمتابعة (79 ر.س)
-  </a>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TAQIB | المعقب الذكي</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-white font-sans text-right">
+    <div class="max-w-xl mx-auto p-6 space-y-6 text-center">
+      <img src="logo.png" alt="TAQIB Logo" class="mx-auto w-40 h-40" />
+      <h1 class="text-3xl font-bold text-gray-900">خدمات التعقيب الذكية</h1>
+
+      <div class="bg-white shadow-md rounded-xl p-6 space-y-4">
+        <input id="userInput" type="text" placeholder="اكتب سؤالك هنا..."
+          class="w-full border rounded-xl px-4 py-2 text-lg focus:outline-none focus:ring-2 focus:ring-teal-500" />
+
+        <button onclick="handleSubmit()"
+          class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-2 rounded-2xl text-lg">
+          ابدأ الاستشارة
+        </button>
+
+        <p id="responseBox" class="bg-gray-100 text-gray-800 p-4 rounded-xl text-lg font-medium hidden"></p>
+      </div>
+    </div>
+
+    <script>
+      const responses = {
+        "التستر": "نظام مكافحة التستر التجاري. هل ترغب بـ (استشارة) أو (تنفيذ الخدمة)؟",
+        "العمل": "نظام العمل والعمال. هل ترغب بـ (استشارة) أو (تنفيذ الخدمة)؟",
+        "بلدي": "الرخص البلدية تصدر عبر منصة بلدي. هل ترغب بـ (استشارة) أو (تنفيذ الخدمة)؟",
+        "التجارة": "نظام التجارة الإلكترونية والشركات. هل ترغب بـ (استشارة) أو (تنفيذ الخدمة)؟"
+      };
+
+      function handleSubmit() {
+        const input = document.getElementById("userInput").value;
+        const responseBox = document.getElementById("responseBox");
+        let found = false;
+
+        for (let keyword in responses) {
+          if (input.includes(keyword)) {
+            responseBox.textContent = responses[keyword];
+            found = true;
+            break;
+          }
+        }
+
+        if (!found) {
+          responseBox.textContent = "يرجى توضيح نوع الخدمة المطلوبة (رخصة، سجل، دفاع مدني...)";
+        }
+
+        responseBox.classList.remove("hidden");
+      }
+    </script>
+  </body>
 </html>
